@@ -1,0 +1,36 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ContactListApp.ViewModels"
+             x:Class="ContactListApp.Views.ContactsPage">
+
+	<ContentPage.BindingContext>
+		<vm:ContactsViewModel />
+	</ContentPage.BindingContext>
+
+	<VerticalStackLayout Padding="20" Spacing="12">
+
+		<Button Text="Add New Contact"
+                Command="{Binding AddNewCommand}"
+                BackgroundColor="#007AFF"
+                TextColor="White" />
+
+		<CollectionView ItemsSource="{Binding Contacts}"
+                        SelectionChanged="OnSelectionChanged">
+
+			<CollectionView.ItemTemplate>
+				<DataTemplate>
+					<Border Stroke="Gray" StrokeThickness="1" Padding="10" Margin="5">
+						<VerticalStackLayout>
+							<Label Text="{Binding Name}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"/>
+							<Label Text="{Binding Email}"/>
+						</VerticalStackLayout>
+					</Border>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+
+		</CollectionView>
+
+	</VerticalStackLayout>
+</ContentPage>
